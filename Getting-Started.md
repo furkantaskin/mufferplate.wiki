@@ -21,3 +21,10 @@ If you choose a single output, it will create single CSS and JS output and you c
 
 If you install the multiple output, it will call specific files according to the pages you're working on. There is a trick on multiple output. When you create PHP files in theme folder, it will exclude header, footer and header-page.php files and generate CSS/JS files with the same name of the php file you created. For example, if you create trying.php, it will create trying.scss inside src/css/pages directory and trying.js inside src/js/pages directory. You can disable it from mufferplate.js file by removing `generateFiles` functions and the lines it called from.
 
+## Scripts
+
+You may find a little much npm scripts to run. I did it to give you flexibility on files you're working on. 
+
+For Bootstrap projects, it will compile SCSS files and watch the partials located in other directories.
+For Tailwind projects, it will compile CSS file and minify depend on the NODE_ENV. It is hardcoded in npm scripts but you can remove it if you want.
+
