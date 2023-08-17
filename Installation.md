@@ -1,3 +1,5 @@
+## Installation
+
 All you need to install the template is running the npm command.
 
 ```
@@ -14,3 +16,8 @@ It will ask you some questions for your preference. The options are
 If you choose a multiple output, it will create multiple CSS files per page and multiple JS files per page. You can call the specific CSS or JS file from the php file you working on.
 
 If you choose a single output, it will create single CSS and JS output and you can use these files on whenever you want.
+
+## Configuration
+
+If you install the multiple output, it will call specific files according to the pages you're working on. There is a trick on multiple output. When you create PHP files in theme folder, it will exclude header, footer and header-page.php files and generate CSS/JS files with the same name of the php file you created. For example, if you create trying.php, it will create trying.scss inside src/css/pages directory and trying.js inside src/js/pages directory. You can disable it from mufferplate.js file by removing `generateFiles` functions and the lines it called from.
+
