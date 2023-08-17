@@ -28,3 +28,4 @@ You may find a little much npm scripts to run. I did it to give you flexibility 
 For Bootstrap projects, it will compile SCSS files and watch the partials located in other directories.
 For Tailwind projects, it will compile CSS file and minify depend on the NODE_ENV. It is hardcoded in npm scripts but you can remove it if you want.
 
+For JS bundling, you need to send your development or production as parameter. For example if you are working on development `node mufferplate.js development` or `node mufferplate.js` is enough. It will read argument, if it can't find any of it, it will read NODE_ENV. As the last option it will use "development" automatically. For productions, same steps are available.
