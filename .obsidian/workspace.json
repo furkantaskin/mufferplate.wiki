@@ -11,12 +11,8 @@
             "id": "10d2276c2a0d9ee5",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Configuring-Custom-Utilities.md",
-                "mode": "source",
-                "source": false
-              }
+              "type": "empty",
+              "state": {}
             },
             "group": "35057a2c1057b3df"
           }
@@ -30,12 +26,8 @@
             "id": "703084983c84d89a",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Configuring-Custom-Utilities.md",
-                "mode": "source",
-                "source": false
-              }
+              "type": "empty",
+              "state": {}
             },
             "group": "35057a2c1057b3df"
           }
@@ -105,7 +97,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Configuring-Custom-Utilities.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -122,7 +113,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Configuring-Custom-Utilities.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -144,9 +134,7 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {
-                "file": "Configuring-Custom-Utilities.md"
-              }
+              "state": {}
             }
           }
         ]
@@ -168,8 +156,12 @@
   },
   "active": "10d2276c2a0d9ee5",
   "lastOpenFiles": [
-    "Home.md",
     "Configuring-Custom-Utilities.md",
+    "4-Configuring-Custom-Utilities.md",
+    "3-Configuring-Mufferplate.md",
+    "2-Getting-Started.md",
+    "1-Home.md",
+    "Home.md",
     "Configuring-Mufferplate.md"
   ]
 }
