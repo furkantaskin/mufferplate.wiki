@@ -9,110 +9,37 @@ I will try to explain their purpose step by step.
 
 Mufferplate is using the power of esbuild and provides blazingly fast bundling as well as customisation (not much like Webpack or Babel but it has plenty options).
 
-Available options are
+Also Tailwind, Sass, PostCSS and LightningCSS are included in Mufferplate. To completely configure the project, you can run `mufferplate init` command. It will generate `mufferplate.config.js` file on the main directory where `package.json` is located. These are the configuration properties: 
 
-| Option | Default Value | Description|
-| ------ | ------ | ------ |
-| `sourcemap` | `false` for build <br> `'inline'` for dev | Option to implement sourcemap. It will implement inline source map. | 
-| `minify` | `false` for dev <br> `true` for build | It will minify final build but disabled in dev mode | 
-| `entryPoints` | `src/js` | It gets string or array for entry points, if it detects directory in array, it will skip the other files and use directory as default. If any file or directory is not declared, it will look for `src/js` folder in main directory. | 
-| `outdir` | `theme/assets/js` | Directory to generate bundled JS files. It will look for a single directory. |
-| `treeshaking` | `true` | To remove unused code. Visit esbuild for detailed information | 
-| `splitting` | `false` | It will split common imports to different chunks. If different JS files are importing the same file, then this file will be generated as chunk. It will automatically apply `module: 'esm'` to prevent errors. | 
-| `chunkNames` | `[name]-[hash]` | Name of the generated chunks according to splitting. Visit esbuild for more information | 
-| `signed` | `false` | To implement custom API. **Important: ** It will add a post request to my own API endpoint. It will send the url, visit date and site title to keep record of websites using my own template. I added this option to record my projects. You don't need to use this. | 
-| `meta` | `false` | It will print which files are containing the final output JS file and their percentage |
-| `dev` | None | You can use the options above for development stage excluding `splitting` and `chunkNames` |
-| `build` | None | You can use the options above for building step excluding `splitting` and `chunkNames` |
+## `js`
+This one includes the configuration related to JavaScript bundling. Currently, supports the plain JavaScript bundling excluding CSS or other static assets. You can use TS, JSX or TSX files too.
+
+Configuration for JS is using esbuild's API configuration. You can visit [official repo](https://esbuild.github.io/api/) for detailed information about the options.
+
+- `enable: boolean`: This will enable the plain mufferplate command. Normally, you can use `mufferplate js` or `mufferplate tailwind`. But if you want to run mufferplate without arguments, enabling js is required. It is enabled by default.
+
+- `entryPoints: string[]`: Which JS files will be bundled. This property directly comes from esbuild's API configuration. What makes it different from esbuild is you can send directory as the entry points. If any directory exist in array, it will ignore the other directories and files and system will use the files located inside that directory. For example `['src/js', 'index.js', 'foo.js', 'example/directory']` for this array, system will look for the js files located inside the `src/js` folder. It is `['src/js']` by default.
+
+- `outdir: string`: Output directory where JS files wil be bundled into. Output for the bundled JS files will be written inside this directory. It is `'theme/assets/js'` by default. Visit esbuild for detailed information.
 
 
-You can use these options for both dev and build options. For example if you dont want to add sourcemap to dev but add to build. You can use something like this.
+### `dev`
 
-```js
+This is sub option for `js` option. Common esbuild options goes here. You can visit the [esbuild API page](https://esbuild.github.io/api/) for more information about the options. 
 
-/** @type {import('mufferplate').MufferConfig} */
-export default {
-  js: {
-    enable: true,
-    entryPoints: [`src/js`],
-    outdir: `theme/assets/js`,
-    dev: {
-        bundle: true,
-        logLevel: "warning",
-        splitting: false,
-        format: "iife",
-        chunkNames: "chunks/[name]-[hash]",
-        treeShaking: false,
-        metafile: false,
-        sourcemap: 'inline',
-        minify: false,
-        legalComments: "none",
-    },
-    build: {
-        bundle: true,
-        logLevel: "info",
-        splitting: false,
-        format: "iife",
-        chunkNames: "chunks/[name]-[hash]",
-        treeShaking: true,
-        metafile: false,
-        sourcemap: false,
-        minify: true,
-        legalComments: "eof",
-        signed: true,
-        obfuscate: false
-    }
-  },
-  sass: {
-    enable: true,
-    inputFile: `src/css/scss/main.scss`,
-    outputFile: `theme/assets/css/main.css`,
-    depsDir: [`src/css/scss/**/*.scss`],
-    dev: {
-        polling: 10,
-        watchDeps: true,
-        sourcemap: true,
-        style: "expanded",
-        charset: false,
-        verbose: false,
-        signed: false,
-    }, 
-    build: {
-        polling: 10,
-        watchDeps: true,
-        sourcemap: false,
-        style: "compressed",
-        charset: false,
-        verbose: false,
-        signed: true
-    }
-  }, 
-  tailwind: {
-    enable: false,
-    postConfigPath: `mf_config/postcss.config.js`,
-    twInputFile: 'src/css/app.css',
-    twOutputFile: 'theme/assets/css/app.css',
-    useScss: false,
-    sass: {
-      inputFile: 'src/css/scss/main.scss',
-      outputFile: 'src/css/libs.css',
-      depsDir: ['src/css/scss/**/*.scss'],
-    }
-  },
-  purge: {
-    file: "theme/assets/css/main.css",
-    output: false,
-    purgeCss: {
-      content: ['./theme/*.php', './theme/template/*.php', './theme/assets/js/*.js', './inc/*.php'],
-      safelist: ['swiper-pagination-bullet'],
-      fontFace: false,
-      keyframes: false,
-      defaultExtractor: (content: string) =>
-        content.match(/[\w-/:.-]+/g) || [],
-    },
-    desktopFirst: true,
-  }
-}
-```
+- `entryPoints: string[]`: Same as the entryPoints in `js` option. You can specifically write here to affect only the dev script. Build's entry points can be differed from dev option. It is `['src/js']` by default.
+
+- `bundle: boolean`: Visit [esbuild API](https://esbuild.github.io/api/) for detailed information.
+
+- `logLevel: 'silent' | 'error' | 'warning' | 'info' | 'debug' | 'verbose'`: It affects the logging ouput into the terminal comes from esbuild. It is 'warning' by default.
+
+- `splitting: boolean`: It is used to generate chunks from shared JS files or libraries. It is `false` by default.
+
+>  Changing this option to true will no affect the bundle unless the `format` option is changed to `esm`. 
+
+
+- `format: 'iife' | 'esm' | 'cjs'`: It is used to determine the type of output. For example `esm` format will generate files following the rules of EcmaScript Modules or `cjs` means CommonJS. It is `iife` by default. 
+
+- `chunkNames: string`: It is used to name the chunk files generated by the files after `splitting` is enabled. 
 
 In final build, it will add link of repo and date of the build by default. This action cannot be disabled unless removed from the package code. You can do it from the `node_modules` or related folder.
